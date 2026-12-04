@@ -692,8 +692,8 @@ function construirTabla(lines: Line[]): TiptapNode {
     }
 
     const nuevoParrafo = cortes.has(k);
-    empujar(actual.izq, mergeRuns(izq), nuevoParrafo);
-    empujar(actual.der, mergeRuns(der), nuevoParrafo);
+    empujar(actual.izq, apretar(izq), nuevoParrafo);
+    empujar(actual.der, apretar(der), nuevoParrafo);
   }
 
   if (!cab) throw new Error("No encontré la cabecera de la tabla.");
