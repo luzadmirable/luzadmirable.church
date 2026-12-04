@@ -84,6 +84,25 @@ export const nodes = pgTable(
   ],
 );
 
+/**
+ * Intentos de acceso al panel, por dirección IP.
+ *
+ * Vive en la base y no en memoria porque en serverless hay varias instancias
+ * y cada una tendría su propio contador: bastaría con reintentar hasta caer
+ * en una recién arrancada. Aquí el límite es del sitio, no del proceso.
+ *
+ * Se escribe solo cuando alguien intenta entrar, que son unas pocas veces al
+ * mes. La fila se borra en cuanto se acierta la contraseña.
+ */
+export const loginAttempts = pgTable("login_attempts", {
+  ip: text("ip").primaryKey(),
+  count: integer("count").notNull().default(0),
+  windowStart: timestamp("window_start", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
 export type DocumentRow = typeof documents.$inferSelect;
 export type NodeRow = typeof nodes.$inferSelect;
 export type NodeType = (typeof nodeType.enumValues)[number];
+export type LoginAttemptRow = typeof loginAttempts.$inferSelect;
