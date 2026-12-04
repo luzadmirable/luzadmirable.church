@@ -813,6 +813,71 @@ body {
   font-style: italic;
 }
 
+/* ---- Tablas ----
+   Entraron con la comparación entre el cordero de la Pascua y Cristo, donde
+   el emparejamiento de cada fila es el contenido. Filetes finos y nada de
+   fondos alternos: es un documento impreso, no una hoja de cálculo. */
+.doc-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 0.5rem;
+  font-size: 0.97em;
+}
+.doc-body th,
+.doc-body td {
+  border: 1px solid var(--rule);
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.doc-body th {
+  font-family: var(--font-sub);
+  font-weight: 700;
+  background: var(--surface-2);
+}
+.doc-body td > p:not(:first-child) {
+  margin-top: 0.5rem;
+}
+
+/* En pantalla estrecha dos columnas no caben sin partir cada palabra. Cada
+   fila se apila en par: arriba el requisito, debajo su cumplimiento, sangrado
+   y con un filete que los ata. Es la misma lectura, en vertical. */
+@media (max-width: 45rem) {
+  .doc-body table,
+  .doc-body tbody,
+  .doc-body tr,
+  .doc-body th,
+  .doc-body td {
+    display: block;
+    border: 0;
+  }
+  .doc-body tr + tr {
+    margin-top: 1.1rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .doc-body th {
+    background: none;
+    padding: 0;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage-deep);
+  }
+  .doc-body td {
+    padding: 0;
+  }
+  .doc-body td:first-child {
+    font-weight: 700;
+  }
+  .doc-body td + td,
+  .doc-body th + th {
+    margin-top: 0.45rem;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--sage);
+  }
+}
+
 /* ---- Editor Tiptap en el panel ---- */
 .ProseMirror {
   min-height: 11rem;
