@@ -776,6 +776,27 @@ body {
   line-height: 1.78;
   color: var(--ink-soft);
 }
+
+/* ---- Justificado ----
+   Los seis documentos vienen justificados en sus originales: así se
+   redactaron y así se imprimen. La regla vive aquí y no en el contenido,
+   de modo que no hay nada que elegir párrafo a párrafo ni forma de que a
+   uno se le olvide.
+
+   La partición de palabras no es un adorno: sin ella, justificar en la
+   pantalla de un teléfono abre ríos de espacio entre palabras. El idioma
+   lo declara <html lang="es">, que es lo que el navegador necesita para
+   partir bien en castellano. */
+.doc-body p,
+.doc-body li,
+.doc-body td,
+.doc-body blockquote {
+  text-align: justify;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  /* Una referencia larga en una celda estrecha no debe desbordarla. */
+  overflow-wrap: break-word;
+}
 .doc-body > * + * {
   margin-top: 0.9rem;
 }
@@ -827,8 +848,12 @@ body {
 .doc-body td {
   border: 1px solid var(--rule);
   padding: 0.6rem 0.75rem;
-  text-align: left;
   vertical-align: top;
+}
+/* La cabecera es un rótulo, no prosa: no se justifica. El navegador la
+   centraría por omisión. */
+.doc-body th {
+  text-align: left;
 }
 .doc-body th {
   font-family: var(--font-sub);
