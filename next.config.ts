@@ -39,22 +39,39 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
 
   async headers() {
-    return [
+    const comunes = [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       {
-        source: "/:path*",
-        headers: [
-          // En modo informe primero: la consola del navegador dirá qué
-          // bloquearía antes de que bloquee nada. Cuando esté comprobado,
-          // esta clave pasa a `Content-Security-Policy` a secas.
-          { key: "Content-Security-Policy-Report-Only", value: csp },
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "DENY" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          {
-            key: "Permissions-Policy",
-            value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
-          },
-        ],
+        key: "Permissions-Policy",
+        value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+      },
+    ];
+
+    return [
+      { source: "/:path*", headers: comunes },
+
+      /**
+       * La política bloquea de verdad en el sitio público. Se recorrió en el
+       * navegador —portada, navegación de cliente y un documento entero— sin
+       * una sola violación, así que no hay nada que romper.
+       */
+      {
+        source: "/:path((?!admin).*)",
+        headers: [{ key: "Content-Security-Policy", value: csp }],
+      },
+
+      /**
+       * En el panel se queda en modo informe. El editor es lo único que no se
+       * ha podido recorrer —hace falta entrar— y es la herramienta con la que
+       * se editan los documentos: no se bloquea a ciegas. Cuando alguien abra
+       * un apartado y la consola siga limpia, esta regla desaparece y la de
+       * arriba pasa a cubrir todo.
+       */
+      {
+        source: "/admin/:path*",
+        headers: [{ key: "Content-Security-Policy-Report-Only", value: csp }],
       },
     ];
   },
